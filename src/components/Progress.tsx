@@ -18,7 +18,7 @@ export function Progress({
       const delta = (progress[index] / totalNumSquares) * 100;
       const point = previousPoint + delta;
       previousPoint = point;
-      gradientStrings.push(`${colors[index]}, ${point}%`);
+      gradientStrings.push(`${colors[index]}, ${String(point)}%`);
     }
     gradientStrings.push(colors[progress.length - 1]);
     style = `linear-gradient(0.25turn, ${gradientStrings.join(",")})`;
@@ -32,6 +32,6 @@ export function Progress({
       style={{
         background: style,
       }}
-     />
+    />
   );
 }

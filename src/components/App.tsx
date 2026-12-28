@@ -30,7 +30,7 @@ function iosQ(): boolean {
   let isIOSDevice = /iphone|ipad/.test(userAgent);
   // newer ipads no longer state that they are ipads, so need do more hacky checks
   if (!isIOSDevice) {
-    isIOSDevice = navigator.maxTouchPoints > 0 && userAgent.includes('mac');
+    isIOSDevice = navigator.maxTouchPoints > 0 && userAgent.includes("mac");
   }
 
   return isIOSDevice;
@@ -124,7 +124,7 @@ export default function App(): React.JSX.Element {
           includeWordAttribution
           userId={userId}
           sessionId={sessionId}
-         />
+        />
       );
 
     case "info":
@@ -152,7 +152,7 @@ export default function App(): React.JSX.Element {
           handleInstall={handleInstall}
           userId={userId}
           sessionId={sessionId}
-         />
+        />
       );
 
     case "pwaInstall":
@@ -164,16 +164,22 @@ export default function App(): React.JSX.Element {
           pwaLink="https://wordfall.twistedtrailgames.com/"
           userId={userId}
           sessionId={sessionId}
-         />
+        />
       );
 
-    default:
+    case "game":
       return (
         <Game
           gameState={gameState}
           dispatchGameState={dispatchGameState}
           setDisplay={setDisplay}
-         />
+        />
       );
+
+    default: {
+      const exhaustiveCheck: never = display;
+
+      throw new Error(`Invalid display type ${String(exhaustiveCheck)}`);
+    }
   }
 }

@@ -55,7 +55,7 @@ export function getDistinctHSL(hslString?: string): string {
   // If the input is undefined, gets a random value
 
   let oldHue;
-  if (hslString) {
+  if (hslString != null) {
     [oldHue] = hslStringToArray(hslString);
   } else {
     oldHue = pickRandomIntBetween(90, 360);
@@ -86,7 +86,7 @@ export function getDistinctHSL(hslString?: string): string {
 function hslArrayToString(hslArray: [number, number, number]): string {
   const [h, s, l] = hslArray;
 
-  return `hsl(${h}, ${s}%, ${l}%)`;
+  return `hsl(${String(h)}, ${String(s)}%, ${String(l)}%)`;
 }
 
 function hslStringToArray(hslString: string): [number, number, number] {

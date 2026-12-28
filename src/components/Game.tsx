@@ -41,17 +41,11 @@ export default function Game({
       <ControlBar
         dispatchGameState={dispatchGameState}
         setDisplay={setDisplay}
-       />
+      />
 
-      <BonusBar
-        gameState={gameState}
-        dispatchGameState={dispatchGameState}
-       />
+      <BonusBar gameState={gameState} dispatchGameState={dispatchGameState} />
 
-      <Progress
-        progress={gameState.progress}
-        colors={gameState.colors}
-       />
+      <Progress progress={gameState.progress} colors={gameState.colors} />
 
       <div id="currentWord">
         {gameState.playedIndexes.length > 0
@@ -74,7 +68,7 @@ export default function Game({
         colors={gameState.colors}
         numRows={gameState.numRows}
         wordInProgress={gameState.wordInProgress}
-       />
+      />
     </div>
   );
 }

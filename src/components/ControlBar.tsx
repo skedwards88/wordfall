@@ -24,16 +24,21 @@ export default function ControlBar({
 
           setDisplay("game");
         }}
-       />
+      />
 
       <button
         id="infoButton"
         onClick={() => {
           setDisplay("info");
         }}
-       />
+      />
 
-      <button id="heartButton" onClick={() => { setDisplay("heart"); }} />
+      <button
+        id="heartButton"
+        onClick={() => {
+          setDisplay("heart");
+        }}
+      />
 
       <Share
         appName="Wordfall"
@@ -43,16 +48,16 @@ export default function ControlBar({
         id="shareButton"
         userId={userId}
         sessionId={sessionId}
-       />
+      />
 
       {!isRunningStandalone() ? (
         <button
           id="installButton"
-          onClick={() => { setDisplay("installOverview"); }}
-         />
-      ) : (
-        <></>
-      )}
+          onClick={() => {
+            setDisplay("installOverview");
+          }}
+        />
+      ) : null}
     </div>
   );
 }

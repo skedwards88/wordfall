@@ -23,8 +23,10 @@ export default function Rules({
         onClickPlay={() => {
           setDisplay("game");
         }}
-        onClickInstall={() => { setDisplay("installOverview"); }}
-       />
+        onClickInstall={() => {
+          setDisplay("installOverview");
+        }}
+      />
       <small>version {packageJson.version}</small>
     </div>
   );

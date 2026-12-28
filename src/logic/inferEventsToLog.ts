@@ -26,8 +26,8 @@ export function inferEventsToLog(
 
   // If they found an invalid word
   if (
-    newState.lastInvalidWord &&
-    newState.lastInvalidWord != oldState.lastInvalidWord
+    newState.lastInvalidWord != null &&
+    newState.lastInvalidWord !== oldState.lastInvalidWord
   ) {
     analyticsToLog.push({
       eventName: "unknown_word",

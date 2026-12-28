@@ -83,10 +83,18 @@ function Letter({
         backgroundColor: color,
       }}
       ref={letterRef}
-      onPointerDown={(e) => { handlePointerDown(e, index); }}
-      onPointerEnter={(e) => { handlePointerEnter(e, index); }}
-      onPointerUp={(e) => { handlePointerUp(e); }}
-      onClick={(e) => { handleClick(e); }}
+      onPointerDown={(e) => {
+        handlePointerDown(e, index);
+      }}
+      onPointerEnter={(e) => {
+        handlePointerEnter(e, index);
+      }}
+      onPointerUp={(e) => {
+        handlePointerUp(e);
+      }}
+      onClick={(e) => {
+        handleClick(e);
+      }}
       draggable={false}
     >
       {letter}
@@ -177,7 +185,7 @@ export default function Board({
       dispatchGameState={dispatchGameState}
       key={letterDatum.id}
       wordInProgress={wordInProgress}
-     />
+    />
   ));
 
   return (
