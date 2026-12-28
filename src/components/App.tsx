@@ -11,7 +11,14 @@ import PWAInstall from "@skedwards88/shared-components/src/components/PWAInstall
 import {sendAnalyticsCF} from "@skedwards88/shared-components/src/logic/sendAnalyticsCF";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
 import {inferEventsToLog} from "../logic/inferEventsToLog";
-import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
+import {
+  getFromStorage,
+  saveToStorage,
+} from "@skedwards88/shared-components/src/logic/safeStorage";
+import {
+  isString,
+  parseFromGuard,
+} from "@skedwards88/shared-components/src/logic/validators";
 
 export type DisplayState =
   "game" | "iOS" | "heart" | "info" | "installOverview" | "pwaInstall";
@@ -35,7 +42,10 @@ function displayIOSWarningQ(): boolean {
     return false;
   }
 
-  const lastSawIOSWarning = getFromStorage<string>("wordfallLastSawIOSWarning");
+  const lastSawIOSWarning = getFromStorage(
+    "wordfallLastSawIOSWarning",
+    (input) => parseFromGuard(input, isString),
+  );
 
   if (!lastSawIOSWarning) {
     return true;
@@ -67,10 +77,7 @@ export default function App(): React.JSX.Element {
 
   React.useEffect(() => {
     if (displayIOSWarning) {
-      window.localStorage.setItem(
-        "wordfallLastSawIOSWarning",
-        JSON.stringify(Date.now()),
-      );
+      saveToStorage("wordfallLastSawIOSWarning", Date.now());
     }
   }, [displayIOSWarning]);
 
@@ -85,7 +92,7 @@ export default function App(): React.JSX.Element {
   );
 
   React.useEffect(() => {
-    window.localStorage.setItem("wordfallGameState", JSON.stringify(gameState));
+    saveToStorage("wordfallGameState", gameState);
   }, [gameState]);
 
   // Store the previous state so that we can infer which analytics events to send
@@ -108,11 +115,15 @@ export default function App(): React.JSX.Element {
     case "heart":
       return (
         <MoreGames
-          setDisplay={setDisplay}
+          closeAction={() => {
+            setDisplay("game");
+          }}
           games={["crossjig", "lexlet", "blobble", "gribbles", "logicGrid"]}
           repoName={"wordfall"}
           includeExtraInfo={true}
           includeWordAttribution={true}
+          userId={userId}
+          sessionId={sessionId}
         ></MoreGames>
       );
 
@@ -130,7 +141,12 @@ export default function App(): React.JSX.Element {
     case "installOverview":
       return (
         <InstallOverview
-          setDisplay={setDisplay}
+          closeAction={() => {
+            setDisplay("game");
+          }}
+          pwaInstallAction={() => {
+            setDisplay("pwaInstall");
+          }}
           installPromptEvent={installPromptEvent}
           showInstallButton={showInstallButton}
           handleInstall={handleInstall}
@@ -142,7 +158,9 @@ export default function App(): React.JSX.Element {
     case "pwaInstall":
       return (
         <PWAInstall
-          setDisplay={setDisplay}
+          closeAction={() => {
+            setDisplay("game");
+          }}
           pwaLink={"https://wordfall.twistedtrailgames.com/"}
           userId={userId}
           sessionId={sessionId}

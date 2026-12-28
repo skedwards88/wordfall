@@ -6,6 +6,7 @@ import {trie} from "./trie";
 import {deactivateBonuses} from "./gameReducer";
 import type {LetterQu} from "@skedwards88/word_logic";
 import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
+import {guardGame} from "./validateGameState";
 
 export type LetterData = {
   letter: LetterQu;
@@ -78,58 +79,6 @@ function getPlayableLetters({
   }
 }
 
-function validateGameState(savedState: GameState): boolean {
-  if (typeof savedState !== "object" || savedState === null) {
-    return false;
-  }
-
-  const fieldsAreExpectedTypes =
-    Array.isArray(savedState.letterData) &&
-    Array.isArray(savedState.playedIndexes) &&
-    typeof savedState.numColumns === "number" &&
-    typeof savedState.numRows === "number" &&
-    typeof savedState.result === "string" &&
-    Array.isArray(savedState.progress) &&
-    savedState.progress.every((p) => typeof p === "number") &&
-    Array.isArray(savedState.colors) &&
-    savedState.colors.every((c) => typeof c === "string") &&
-    typeof savedState.bonusText === "string" &&
-    typeof savedState.bonuses === "object" &&
-    savedState.bonuses !== null &&
-    (Object.keys(savedState.bonuses) as BonusType[]).every(
-      (bonus) =>
-        typeof savedState.bonuses[bonus] === "object" &&
-        savedState.bonuses[bonus] !== null &&
-        typeof savedState.bonuses[bonus].number === "number" &&
-        typeof savedState.bonuses[bonus].active === "boolean" &&
-        ((bonus === "swap" &&
-          savedState.bonuses[bonus].firstIndex === undefined) ||
-          (bonus === "swap" &&
-            typeof savedState.bonuses[bonus].firstIndex === "number") ||
-          bonus != "swap"),
-    );
-
-  if (!fieldsAreExpectedTypes) {
-    return false;
-  }
-
-  const letterDataIsExpectedTypes = savedState.letterData.every(
-    (item) =>
-      typeof item === "object" &&
-      item !== null &&
-      typeof item.letter === "string" &&
-      item.id != undefined &&
-      typeof item.colorIndex === "number" &&
-      (item.previousIndex === undefined ||
-        typeof item.previousIndex === "number"),
-  );
-
-  if (!letterDataIsExpectedTypes) {
-    return false;
-  }
-  return true;
-}
-
 function resumeSavedState(savedState: GameState): GameState {
   const letterData = savedState.letterData.map((datum, index) => ({
     ...datum,
@@ -148,17 +97,15 @@ function resumeSavedState(savedState: GameState): GameState {
 }
 
 export function gameInit({useSaved = true}: {useSaved?: boolean}): GameState {
-  const savedGameState = getFromStorage<GameState>("wordfallGameState");
+  const savedGameState = getFromStorage("wordfallGameState", guardGame);
 
-  // Use this to force saved state to be ignored
+  // Change this to force saved state to be ignored
   const latestBreakingChange = 1;
 
-  const saveStateIsValid =
+  if (
     useSaved &&
-    savedGameState?.latestBreakingChange &&
-    savedGameState?.latestBreakingChange === latestBreakingChange &&
-    validateGameState(savedGameState);
-  if (useSaved && saveStateIsValid) {
+    savedGameState?.latestBreakingChange === latestBreakingChange
+  ) {
     return resumeSavedState(savedGameState);
   }
 
