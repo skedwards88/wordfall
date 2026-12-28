@@ -65,9 +65,9 @@ function getPlayableLetters({
     letters = getNLetters(numLetters, letterPool);
 
     allWords = findAllWords({
-      letters: letters,
-      numColumns: numColumns,
-      numRows: numRows,
+      letters,
+      numColumns,
+      numRows,
       minWordLength: 2,
       easyMode: true,
       trie,
@@ -113,8 +113,8 @@ export function gameInit({useSaved = true}: {useSaved?: boolean}): GameState {
   const numColumns = 5;
 
   const letters = getPlayableLetters({
-    numColumns: numColumns,
-    numRows: numRows,
+    numColumns,
+    numRows,
   });
 
   const letterData = letters.map((letter) => ({
@@ -131,8 +131,8 @@ export function gameInit({useSaved = true}: {useSaved?: boolean}): GameState {
   return {
     letterData,
     playedIndexes: [],
-    numColumns: numColumns,
-    numRows: numRows,
+    numColumns,
+    numRows,
     result: "",
     lastInvalidWord: null,
     progress,

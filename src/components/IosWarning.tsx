@@ -1,5 +1,5 @@
 import React from "react";
-import {type DisplayState} from "./App";
+import type {DisplayState} from "./App";
 
 export default function IosWarning({
   setDisplay,

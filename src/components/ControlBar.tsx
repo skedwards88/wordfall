@@ -1,8 +1,8 @@
 import Share from "@skedwards88/shared-components/src/components/Share";
 import {isRunningStandalone} from "@skedwards88/shared-components/src/logic/isRunningStandalone";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
-import {type DisplayState} from "./App";
-import {type ReducerPayload} from "../logic/gameReducer";
+import type {DisplayState} from "./App";
+import type {ReducerPayload} from "../logic/gameReducer";
 
 export default function ControlBar({
   dispatchGameState,
@@ -24,16 +24,16 @@ export default function ControlBar({
 
           setDisplay("game");
         }}
-      ></button>
+       />
 
       <button
         id="infoButton"
         onClick={() => {
           setDisplay("info");
         }}
-      ></button>
+       />
 
-      <button id="heartButton" onClick={() => setDisplay("heart")}></button>
+      <button id="heartButton" onClick={() => { setDisplay("heart"); }} />
 
       <Share
         appName="Wordfall"
@@ -43,13 +43,13 @@ export default function ControlBar({
         id="shareButton"
         userId={userId}
         sessionId={sessionId}
-      ></Share>
+       />
 
       {!isRunningStandalone() ? (
         <button
           id="installButton"
-          onClick={() => setDisplay("installOverview")}
-        ></button>
+          onClick={() => { setDisplay("installOverview"); }}
+         />
       ) : (
         <></>
       )}

@@ -95,8 +95,8 @@ function replaceLetters({
   const newLetterData = replaceIndexes({
     arrayToReplaceOn: letterDataWithUpdatedIndexes,
     indexesToReplace: playedIndexes,
-    numColumns: numColumns,
-    numRows: numRows,
+    numColumns,
+    numRows,
     replacementFunction: generateLetterData,
     replacementParams: {lowestColor: lowestColorIndex, letterPool: newPool},
   });
@@ -354,7 +354,7 @@ export function gameReducer(
         playedIndexes: newPlayedIndexes,
         result: "",
       };
-    } else {
+    } 
       // Otherwise remove the letter
       // Don't remove a letter if the player didn't go back to the letter before the last letter
       let newPlayedIndexes = [...currentGameState.playedIndexes];
@@ -372,7 +372,7 @@ export function gameReducer(
         ...currentGameState,
         playedIndexes: newPlayedIndexes,
       };
-    }
+    
   } else if (payload.action === "endWord") {
     const newWord = currentGameState.playedIndexes
       .map((index) => currentGameState.letterData[index].letter)
@@ -505,12 +505,12 @@ export function gameReducer(
     };
   } else if (payload.action === "potentiallyUseBonus") {
     return potentiallyUseBonus(currentGameState, payload.clickedIndex);
-  } else {
+  } 
     console.log(
       `unknown action: ${(payload as unknown as {action: string}).action}`,
     );
     return currentGameState;
-  }
+  
 }
 
 function potentiallyUseBonus(
@@ -530,15 +530,15 @@ function potentiallyUseBonus(
       // if we have stored the first letter,
       // but the second letter is the same as the first, deselect the letter
       return unstoreIndexForSwapBonus(currentGameState);
-    } else {
+    } 
       // otherwise, do the swap
       return applySwapBonus(
         currentGameState,
         currentGameState.bonuses.swap.firstIndex,
         clickedIndex,
       );
-    }
-  } else {
+    
+  } 
     return currentGameState;
-  }
+  
 }

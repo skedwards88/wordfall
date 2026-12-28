@@ -30,7 +30,7 @@ function iosQ(): boolean {
   let isIOSDevice = /iphone|ipad/.test(userAgent);
   // newer ipads no longer state that they are ipads, so need do more hacky checks
   if (!isIOSDevice) {
-    isIOSDevice = navigator.maxTouchPoints > 0 && /mac/.test(userAgent);
+    isIOSDevice = navigator.maxTouchPoints > 0 && userAgent.includes('mac');
   }
 
   return isIOSDevice;
@@ -119,12 +119,12 @@ export default function App(): React.JSX.Element {
             setDisplay("game");
           }}
           games={["crossjig", "lexlet", "blobble", "gribbles", "logicGrid"]}
-          repoName={"wordfall"}
-          includeExtraInfo={true}
-          includeWordAttribution={true}
+          repoName="wordfall"
+          includeExtraInfo
+          includeWordAttribution
           userId={userId}
           sessionId={sessionId}
-        ></MoreGames>
+         />
       );
 
     case "info":
@@ -152,7 +152,7 @@ export default function App(): React.JSX.Element {
           handleInstall={handleInstall}
           userId={userId}
           sessionId={sessionId}
-        ></InstallOverview>
+         />
       );
 
     case "pwaInstall":
@@ -161,10 +161,10 @@ export default function App(): React.JSX.Element {
           closeAction={() => {
             setDisplay("game");
           }}
-          pwaLink={"https://wordfall.twistedtrailgames.com/"}
+          pwaLink="https://wordfall.twistedtrailgames.com/"
           userId={userId}
           sessionId={sessionId}
-        ></PWAInstall>
+         />
       );
 
     default:
@@ -173,7 +173,7 @@ export default function App(): React.JSX.Element {
           gameState={gameState}
           dispatchGameState={dispatchGameState}
           setDisplay={setDisplay}
-        ></Game>
+         />
       );
   }
 }

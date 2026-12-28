@@ -1,6 +1,6 @@
 import packageJson from "../../package.json";
 import PlayButtons from "@skedwards88/shared-components/src/components/PlayButtons";
-import {type DisplayState} from "./App";
+import type {DisplayState} from "./App";
 
 export default function Rules({
   setDisplay,
@@ -23,8 +23,8 @@ export default function Rules({
         onClickPlay={() => {
           setDisplay("game");
         }}
-        onClickInstall={() => setDisplay("installOverview")}
-      ></PlayButtons>
+        onClickInstall={() => { setDisplay("installOverview"); }}
+       />
       <small>version {packageJson.version}</small>
     </div>
   );

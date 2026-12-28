@@ -1,5 +1,5 @@
-import {type GameState} from "../logic/gameInit";
-import {type ReducerPayload} from "../logic/gameReducer";
+import type {GameState} from "../logic/gameInit";
+import type {ReducerPayload} from "../logic/gameReducer";
 
 export default function BonusBar({
   dispatchGameState,

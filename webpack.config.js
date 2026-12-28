@@ -125,6 +125,6 @@ module.exports = (env, argv) => {
     devServer: {
       static: "./dist",
     },
-    plugins: plugins,
+    plugins,
   };
 };

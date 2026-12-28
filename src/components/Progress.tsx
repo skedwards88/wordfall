@@ -20,7 +20,7 @@ export function Progress({
       previousPoint = point;
       gradientStrings.push(`${colors[index]}, ${point}%`);
     }
-    gradientStrings.push(`${colors[progress.length - 1]}`);
+    gradientStrings.push(colors[progress.length - 1]);
     style = `linear-gradient(0.25turn, ${gradientStrings.join(",")})`;
   } else {
     style = `linear-gradient(0.25turn, ${colors[0]}, ${colors[0]})`;
@@ -32,6 +32,6 @@ export function Progress({
       style={{
         background: style,
       }}
-    ></div>
+     />
   );
 }

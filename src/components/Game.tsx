@@ -3,10 +3,10 @@ import BonusBar from "./BonusBar";
 import Board from "./Board";
 import {WordResult} from "./WordResult";
 import {Progress} from "./Progress";
-import {type DisplayState} from "./App";
-import {type GameState} from "../logic/gameInit";
+import type {DisplayState} from "./App";
+import type {GameState} from "../logic/gameInit";
 import React from "react";
-import {type ReducerPayload} from "../logic/gameReducer";
+import type {ReducerPayload} from "../logic/gameReducer";
 
 export default function Game({
   gameState,
@@ -41,17 +41,17 @@ export default function Game({
       <ControlBar
         dispatchGameState={dispatchGameState}
         setDisplay={setDisplay}
-      ></ControlBar>
+       />
 
       <BonusBar
         gameState={gameState}
         dispatchGameState={dispatchGameState}
-      ></BonusBar>
+       />
 
       <Progress
         progress={gameState.progress}
         colors={gameState.colors}
-      ></Progress>
+       />
 
       <div id="currentWord">
         {gameState.playedIndexes.length > 0
@@ -74,7 +74,7 @@ export default function Game({
         colors={gameState.colors}
         numRows={gameState.numRows}
         wordInProgress={gameState.wordInProgress}
-      ></Board>
+       />
     </div>
   );
 }

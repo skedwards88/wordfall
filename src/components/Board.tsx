@@ -1,7 +1,7 @@
-import {type LetterQu} from "@skedwards88/word_logic";
+import type {LetterQu} from "@skedwards88/word_logic";
 import React from "react";
-import {type ReducerPayload} from "../logic/gameReducer";
-import {type LetterData} from "../logic/gameInit";
+import type {ReducerPayload} from "../logic/gameReducer";
+import type {LetterData} from "../logic/gameInit";
 
 function Letter({
   letter,
@@ -78,15 +78,15 @@ function Letter({
 
   return (
     <div
-      className={`letter`}
+      className="letter"
       style={{
-        backgroundColor: `${color}`,
+        backgroundColor: color,
       }}
       ref={letterRef}
-      onPointerDown={(e) => handlePointerDown(e, index)}
-      onPointerEnter={(e) => handlePointerEnter(e, index)}
-      onPointerUp={(e) => handlePointerUp(e)}
-      onClick={(e) => handleClick(e)}
+      onPointerDown={(e) => { handlePointerDown(e, index); }}
+      onPointerEnter={(e) => { handlePointerEnter(e, index); }}
+      onPointerUp={(e) => { handlePointerUp(e); }}
+      onClick={(e) => { handleClick(e); }}
       draggable={false}
     >
       {letter}
@@ -177,7 +177,7 @@ export default function Board({
       dispatchGameState={dispatchGameState}
       key={letterDatum.id}
       wordInProgress={wordInProgress}
-    ></Letter>
+     />
   ));
 
   return (

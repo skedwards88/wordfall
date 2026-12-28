@@ -94,7 +94,7 @@ function hslStringToArray(hslString: string): [number, number, number] {
   // hsl(H, S%, L%)
   const regex = /hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/;
 
-  const matched = hslString.match(regex);
+  const matched = regex.exec(hslString);
 
   if (!matched) {
     throw new Error(`Invalid HSL string: ${hslString}`);
