@@ -3,7 +3,7 @@
   "displayName": "Wordfall",
   "version": "1.0.47",
   "description": "",
-  "main": "index.js",
+  "main": "index.tsx",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack",
