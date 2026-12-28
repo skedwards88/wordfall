@@ -4,7 +4,7 @@ import {getNLetters} from "@skedwards88/word_logic";
 import {findAllWords} from "@skedwards88/word_logic";
 import {trie} from "./trie";
 import {deactivateBonuses} from "./gameReducer";
-import type {LetterQu} from "@skedwards88/word_logic/dist/Types";
+import type {LetterQu} from "@skedwards88/word_logic";
 import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
 
 export type LetterData = {

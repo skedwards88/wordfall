@@ -7,7 +7,7 @@ import {pickRandomItemFromArray} from "@skedwards88/word_logic";
 import {trie} from "./trie";
 import {replaceIndexes} from "./arrayToColumns";
 import {letterPool} from "./letterPool";
-import type {LetterQu} from "@skedwards88/word_logic/dist/Types";
+import type {LetterQu} from "@skedwards88/word_logic";
 
 function updateProgress({
   playedIndexes,
