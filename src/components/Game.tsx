@@ -7,6 +7,7 @@ import type {DisplayState} from "./App";
 import type {GameState} from "../logic/gameInit";
 import React from "react";
 import type {ReducerPayload} from "../logic/gameReducer";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 
 export default function Game({
   gameState,
@@ -50,7 +51,10 @@ export default function Game({
       <div id="currentWord">
         {gameState.playedIndexes.length > 0
           ? gameState.playedIndexes
-              .map((index) => gameState.letterData[index].letter)
+              .map(
+                (index) =>
+                  accessIndexSafely(gameState.letterData, index).letter,
+              )
               .join("")
               .toUpperCase()
           : " "}

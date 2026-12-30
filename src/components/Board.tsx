@@ -130,6 +130,7 @@ export default function Board({
 
     const letterDivs = boardDiv.children;
 
+    // Don't know the row size until runtime, so get the "grid-template-rows" style of the board, which is something like "67.5px 67.5px 67.5px 67.5px 67.5px", and extract the pixel value
     const rawRepresentativeOffset = window
       .getComputedStyle(boardDiv)
       .getPropertyValue("grid-template-rows")
@@ -158,15 +159,15 @@ export default function Board({
     Array.from(letterDivs).forEach((div, index) => {
       (div as HTMLElement).style.setProperty(
         "--startY",
-        `-${translateYs[index]}px`,
+        `-${String(translateYs[index])}px`,
       );
 
       (div as HTMLElement).style.setProperty(
         "--startOpacity",
-        `${startOpacities[index]}`,
+        String(startOpacities[index]),
       );
 
-      if (diffs[index] != 0) {
+      if (diffs[index] !== 0) {
         div.classList.add("animateFall");
       } else {
         div.classList.remove("animateFall");

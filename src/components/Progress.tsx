@@ -1,3 +1,5 @@
+import {accessIndexSafely} from "@skedwards88/word_logic";
+
 export function Progress({
   progress,
   colors,
@@ -14,16 +16,18 @@ export function Progress({
   if (progress.length > 1) {
     const gradientStrings = [];
     let previousPoint = 0;
-    for (let index = 0; index < progress.length - 1; index++) {
-      const delta = (progress[index] / totalNumSquares) * 100;
+    for (const [index, progressEntry] of progress.entries()) {
+      const delta = (progressEntry / totalNumSquares) * 100;
       const point = previousPoint + delta;
       previousPoint = point;
-      gradientStrings.push(`${colors[index]}, ${String(point)}%`);
+      gradientStrings.push(
+        `${accessIndexSafely(colors, index)}, ${String(point)}%`,
+      );
     }
     gradientStrings.push(colors[progress.length - 1]);
     style = `linear-gradient(0.25turn, ${gradientStrings.join(",")})`;
   } else {
-    style = `linear-gradient(0.25turn, ${colors[0]}, ${colors[0]})`;
+    style = `linear-gradient(0.25turn, ${accessIndexSafely(colors, 0)}, ${accessIndexSafely(colors, 0)})`;
   }
 
   return (

@@ -47,7 +47,7 @@ function displayIOSWarningQ(): boolean {
     (input) => parseFromGuard(input, isString),
   );
 
-  if (!lastSawIOSWarning) {
+  if (lastSawIOSWarning == null) {
     return true;
   }
 

@@ -102,5 +102,5 @@ function hslStringToArray(hslString: string): [number, number, number] {
 
   const [, h, s, l] = matched;
 
-  return [parseInt(h), parseInt(s), parseInt(l)];
+  return [Number(h), Number(s), Number(l)];
 }
