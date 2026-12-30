@@ -1,4 +1,4 @@
-import type {LetterQu} from "@skedwards88/word_logic";
+import {accessIndexSafely, type LetterQu} from "@skedwards88/word_logic";
 import React from "react";
 import type {ReducerPayload} from "../logic/gameReducer";
 import type {LetterData} from "../logic/gameInit";
@@ -10,6 +10,9 @@ function Letter({
   index,
   dispatchGameState,
   wordInProgress,
+  fallRows,
+  startOpacity,
+  shouldFall,
 }: {
   letter: LetterQu;
   color: string;
@@ -17,27 +20,10 @@ function Letter({
   index: number;
   dispatchGameState: React.Dispatch<ReducerPayload>;
   wordInProgress: boolean;
+  fallRows: number;
+  startOpacity: number;
+  shouldFall: boolean;
 }): React.JSX.Element {
-  const letterRef = React.useRef<HTMLDivElement | null>(null);
-
-  React.useLayoutEffect(() => {
-    const letterDiv = letterRef.current;
-
-    if (!letterDiv) {
-      return;
-    }
-
-    const currentClasses = letterDiv.className
-      .split(" ")
-      .filter((entry) => entry !== "selected");
-
-    const newClass = letterIsSelected
-      ? [...currentClasses, "selected"].join(" ")
-      : currentClasses.join(" ");
-
-    letterDiv.className = newClass;
-  }, [letterIsSelected]);
-
   function handlePointerDown(event: React.PointerEvent, index: number): void {
     event.preventDefault();
 
@@ -76,13 +62,26 @@ function Letter({
     event.stopPropagation();
   }
 
+  let className = "letter";
+
+  if (letterIsSelected) {
+    className += " selected";
+  }
+
+  if (shouldFall) {
+    className += " animateFall";
+  }
+
+  const style = {
+    backgroundColor: color,
+    "--fallRows": fallRows,
+    "--startOpacity": startOpacity,
+  };
+
   return (
     <div
-      className="letter"
-      style={{
-        backgroundColor: color,
-      }}
-      ref={letterRef}
+      className={className}
+      style={style}
       onPointerDown={(e) => {
         handlePointerDown(e, index);
       }}
@@ -119,79 +118,31 @@ export default function Board({
   numRows: number;
   wordInProgress: boolean;
 }): React.JSX.Element {
-  const boardRef = React.useRef<HTMLDivElement | null>(null);
+  const board = letterData.map((letterDatum, index) => {
+    const row = Math.floor(index / numRows);
 
-  React.useLayoutEffect(() => {
-    const boardDiv = boardRef.current;
-
-    if (!boardDiv) {
-      return;
-    }
-
-    const letterDivs = boardDiv.children;
-
-    // Don't know the row size until runtime, so get the "grid-template-rows" style of the board, which is something like "67.5px 67.5px 67.5px 67.5px 67.5px", and extract the pixel value
-    const rawRepresentativeOffset = window
-      .getComputedStyle(boardDiv)
-      .getPropertyValue("grid-template-rows")
-      .split(" ")[0];
-
-    const representativeOffset = parseInt(
-      rawRepresentativeOffset.substring(0, rawRepresentativeOffset.length - 2),
-    ); // to drop the px units
-
-    const diffs = letterData.map((datum, index) =>
-      datum.previousIndex === undefined
+    const diff =
+      letterDatum.previousIndex === undefined
         ? NaN
-        : Math.floor(index / numRows) -
-          Math.floor(datum.previousIndex / numRows),
+        : row - Math.floor(letterDatum.previousIndex / numRows);
+
+    return (
+      <Letter
+        letter={letterDatum.letter}
+        color={accessIndexSafely(colors, letterDatum.colorIndex)}
+        letterIsSelected={
+          playedIndexes.includes(index) || swapBonusIndex === index
+        }
+        index={index}
+        dispatchGameState={dispatchGameState}
+        key={letterDatum.id}
+        wordInProgress={wordInProgress}
+        fallRows={diff >= 0 ? diff : row + 1}
+        startOpacity={diff >= 0 ? 1 : 0}
+        shouldFall={diff !== 0}
+      />
     );
+  });
 
-    const translateYs = diffs.map((diff, index) =>
-      diff >= 0
-        ? diff * representativeOffset
-        : representativeOffset * (Math.floor(index / numRows) + 1),
-    );
-    const startOpacities = diffs.map((diff) => (diff >= 0 ? 1 : 0));
-
-    // Set CSS properties
-    // ios doesn't animate properly, but tying the animation to a class name helps it be a bit better
-    Array.from(letterDivs).forEach((div, index) => {
-      (div as HTMLElement).style.setProperty(
-        "--startY",
-        `-${String(translateYs[index])}px`,
-      );
-
-      (div as HTMLElement).style.setProperty(
-        "--startOpacity",
-        String(startOpacities[index]),
-      );
-
-      if (diffs[index] !== 0) {
-        div.classList.add("animateFall");
-      } else {
-        div.classList.remove("animateFall");
-      }
-    });
-  }, [letterData, numRows]);
-
-  const board = letterData.map((letterDatum, index) => (
-    <Letter
-      letter={letterDatum.letter}
-      color={colors[letterDatum.colorIndex]}
-      letterIsSelected={
-        playedIndexes.includes(index) || swapBonusIndex === index
-      }
-      index={index}
-      dispatchGameState={dispatchGameState}
-      key={letterDatum.id}
-      wordInProgress={wordInProgress}
-    />
-  ));
-
-  return (
-    <div id="board" ref={boardRef}>
-      {board}{" "}
-    </div>
-  );
+  return <div id="board">{board} </div>;
 }

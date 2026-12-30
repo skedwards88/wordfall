@@ -312,7 +312,7 @@ button:disabled {
 
 @keyframes fallDown {
   0% {
-    transform: translateY(var(--startY));
+    transform: translateY(calc(var(--fallRows) * var(--grid-unit) * -1));
     opacity: var(--startOpacity);
   }
 
